@@ -80,7 +80,7 @@ const wave='<svg viewBox="0 0 48 48" stroke="#7dffd0" stroke-width="4" stroke-li
 const W=[['hooded','The Hooded Feed™','Daily AI and tech news from a figure with no face.','https://www.instagram.com/thehoodedfeed/','See it on Instagram','hooded.jpg'],
 ['puzzle','The Puzzle Cartoon','A kids show with Lily and her flying friend Sky.','https://www.youtube.com/@thepuzzlecartoon','Watch on YouTube','puzzle.jpg'],
 ['routine','The Routine Reality','A podcast on tech, life and everything in between.','https://theroutinereality.com/','Open the site','routine.jpg'],
-['music','MacIsPet Music','My music, in English and Spanish.','https://music.apple.com/us/artist/macispet/1786318704','Listen on Apple Music',0,wave]];
+['music','MacIsPet Music','My music, in English and Spanish.','https://open.spotify.com/artist/4Qx8LB7CaNjs43A0HN3sJe','Listen on Spotify',0,wave]];
 const pic=w=>w[5]?`<img src="assets/${w[5]}" alt="">`:w[6];
 $('works').innerHTML=W.map(w=>`<li id="${w[0]}"><div class="pic">${pic(w)}</div><div><h3>${w[1]}</h3><p>${w[2]}</p>${w[3]?`<a href="${w[3]}" target="_blank" rel="noopener">${w[4]}</a>`:''}</div></li>`).join('');
 $('side').innerHTML=W.map(w=>`<a class="tile" href="${w[3]}" target="_blank" rel="noopener"><div class="bx">${pic(w)}</div><span>${w[1]}</span></a>`).join('');
