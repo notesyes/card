@@ -51,6 +51,15 @@ h3{font-size:19px;line-height:1.25;font-weight:600}.works p{color:var(--soft);fo
 footer{padding:22px var(--gutr) calc(env(safe-area-inset-bottom,0px) + 26px) var(--gut);color:var(--soft);font-size:15px;text-align:center}
 @media(max-height:640px){.tile{width:clamp(66px,17vw,96px)}.tile:nth-child(-n+2){top:19%}.tile:nth-child(n+3){top:46%}.tile span{font-size:13px;margin-top:6px}#holo{bottom:150px;height:57svh}#ring{bottom:112px;height:96px;width:min(88vw,420px)}.beam{bottom:160px}}
 @media(prefers-reduced-motion:reduce){.tile,.tile .bx,#cue,#pick[open]{animation:none}}
+
+/* row version */
+html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.side{inset:auto 0 calc(env(safe-area-inset-bottom,0px) + 84px);max-width:460px;padding-left:var(--gut);padding-right:var(--gutr);display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.tile,.tile:nth-child(n){position:static;width:auto;inset:auto}.tile .bx{width:56px;margin:auto;animation:none;box-shadow:0 0 0 1.5px #7dffd0b3;border-radius:15px}.tile span{font-size:13px;margin-top:6px}
+.more{left:auto;right:max(12px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 16px);bottom:auto}.more a,.more span{display:none}.more #play{width:46px;min-height:46px;padding:0;justify-content:center;border-radius:50%;background:#0c332ce6;box-shadow:inset 0 0 0 1px #7dffd080}
+#side .get .bx{background:var(--hot);color:#2a0d00;box-shadow:none}
+#holo{bottom:234px;height:min(58svh,680px)}#ring{bottom:188px}.beam{bottom:246px;height:min(52svh,600px)}#cue{bottom:calc(env(safe-area-inset-bottom,0px) + 196px)}
+@media(max-height:640px){#holo{bottom:214px;height:46svh}#ring{bottom:176px;height:88px;width:min(80vw,380px)}.beam{bottom:222px;height:44svh;width:min(80vw,400px)}}
 </style>
 </head>
 <body>
@@ -93,7 +102,7 @@ const W=[['hooded','The Hooded Feed™','Daily AI and tech news from a figure wi
 ['music','MacIsPet Music','My music, in English and Spanish.','https://open.spotify.com/artist/4Qx8LB7CaNjs43A0HN3sJe','Listen on Spotify',0,wave]];
 const pic=w=>w[5]?`<img src="assets/${w[5]}" alt="">`:w[6];
 $('works').innerHTML=W.map(w=>`<li id="${w[0]}"><div class="pic">${pic(w)}</div><div><h3>${w[1]}</h3><p>${w[2]}</p><a href="${w[3]}" target="_blank" rel="noopener">${w[4]}</a>${w[0]==='music'?`<a href="https://music.apple.com/us/artist/macispet/1786318704" target="_blank" rel="noopener">Listen on Apple Music</a><a href="${YT}" target="_blank" rel="noopener">Watch on YouTube</a>`:''}</div></li>`).join('');
-$('side').innerHTML=W.map(w=>`<a class="tile" href="${w[3]}" target="_blank" rel="noopener"><div class="bx">${pic(w)}</div><span>${w[1]}</span></a>`).join('');
+$('side').innerHTML=W.map(w=>`<a class="tile" href="${w[3]}" target="_blank" rel="noopener"><div class="bx">${pic(w)}</div><span>${w[1].replace('The ','').replace('MacIsPet ','')}</span></a>`).join('')+'<a class="tile get" href="#own"><div class="bx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div><span>Get your own</span></a>';
 
 // music: let people pick where to listen
 const pick=$('pick');$('side').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.href.includes('spotify')){e.preventDefault();pick.showModal()}});
