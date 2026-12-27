@@ -80,7 +80,7 @@ footer{padding:22px var(--gutr) calc(env(safe-area-inset-bottom,0px) + 26px) var
 <a class="btn" href="https://music.apple.com/us/artist/macispet/1786318704" target="_blank" rel="noopener">Apple Music</a>
 <a class="btn" href="https://www.youtube.com/@macispet" target="_blank" rel="noopener">YouTube</a>
 <button class="btn no">Cancel</button></dialog>
-<audio id="song" src="assets/song.mp3" preload="auto"></audio>
+<audio id="song" src="assets/song2.mp3" preload="auto"></audio>
 <script>
 {
 const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -103,7 +103,7 @@ $('save').onclick=()=>{const v=['BEGIN:VCARD','VERSION:3.0','N:Mercado;Peter;;;'
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard'}));a.download='Peter Mercado.vcf';document.body.append(a);a.click();a.remove()};
 
 // song, with its loudness moving the ring
-const song=$('song'),pb=$('play');let lev=[];fetch('assets/levels.json').then(r=>r.json()).then(x=>lev=x).catch(()=>{});
+const song=$('song'),pb=$('play');let lev=[];fetch('assets/levels2.json').then(r=>r.json()).then(x=>lev=x).catch(()=>{});
 const setP=on=>{pb.setAttribute('aria-pressed',on);pb.setAttribute('aria-label',on?'Pause my song':'Play my song, Did You Miss Me');pb.querySelector('span').textContent=on?'Pause':'Play my song';pb.querySelector('path').setAttribute('d',on?'M7 5h3.600v14H7zM13.400 5H17v14h-3.600z':'M8 5.200v13.600L19 12z')};
 pb.onclick=()=>song.paused?song.play().catch(()=>setP(false)):song.pause();song.onplay=()=>setP(true);song.onpause=song.onended=()=>setP(false);
 let beat=0;
