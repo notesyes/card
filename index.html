@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Tap to meet my hologram.">
+<title>Peter Mercado</title>
+<meta name="theme-color" content="#04110f">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap">
+<style>[hidden]{display:none!important}img{max-width:100%}
+:root{color-scheme:dark;--mint:#7dffd0;--deep:#04110f;--ink:#effff9;--soft:#b5d8cc;--hot:#ff8a5c;--gut:max(5vw,16px,env(safe-area-inset-left,0px));--gutr:max(5vw,16px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--deep)}
+body{margin:0;background:var(--deep);color:var(--ink);font:400 17px/1.5 Lexend,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}a{color:inherit}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.stage{position:relative;height:100svh;min-height:560px;max-height:1100px;overflow:hidden;background:radial-gradient(90% 55% at 50% 78%,#0d4a3f 0,#082621 45%,var(--deep) 100%)}
+.halo{position:absolute;left:50%;bottom:calc(150px + min(66svh,720px)*.5);width:min(66svh,720px);max-width:128vw;aspect-ratio:1;transform:translate(-50%,54%);border-radius:50%;background:radial-gradient(#1f8f7647 0,#0f5a4a30 45%,#0000 68%);box-shadow:inset 0 0 0 1px #7dffd026}
+.side{position:absolute;inset:0;max-width:760px;margin:auto}
+.tile{position:absolute;text-decoration:none;color:inherit;width:clamp(76px,21vw,124px);padding:0;text-align:center;animation:rise .8s 2.5s cubic-bezier(.2,.8,.3,1.1) backwards}
+.tile .bx{display:grid;place-items:center;width:100%;aspect-ratio:1;border-radius:24%;overflow:hidden;background:linear-gradient(155deg,#17705f,#07251f);box-shadow:0 0 0 1.5px #7dffd0,0 0 22px #7dffd04d;animation:bob 5s ease-in-out infinite}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}.tile svg{width:58%}
+.tile span{display:block;margin-top:9px;font-weight:500;font-size:14px;line-height:1.2;text-shadow:0 0 8px var(--deep)}
+.tile:nth-child(1){left:max(12px,2vw);top:21%}.tile:nth-child(2){right:max(12px,2vw);top:21%;animation-delay:2.65s}.tile:nth-child(3){left:max(12px,2vw);top:52%;animation-delay:2.8s}.tile:nth-child(4){right:max(12px,2vw);top:52%;animation-delay:2.95s}
+.tile:nth-child(2) .bx{animation-delay:-1.3s}.tile:nth-child(3) .bx{animation-delay:-2.6s}.tile:nth-child(4) .bx{animation-delay:-3.7s}
+@keyframes rise{from{opacity:0;transform:translateY(90px) scale(.4)}}@keyframes bob{50%{transform:translateY(-6px)}}
+#holo{position:absolute;left:50%;bottom:158px;height:min(66svh,720px);aspect-ratio:.55;transform:translateX(-50%);pointer-events:none}
+.beam{position:absolute;left:50%;bottom:170px;width:min(92vw,470px);height:min(60svh,640px);transform:translateX(-50%);background:linear-gradient(#7dffd000,#7dffd02e 70%,#7dffd052);clip-path:polygon(0 0,100% 0,66% 100%,34% 100%);pointer-events:none}
+#ring{position:absolute;left:50%;bottom:112px;width:min(96vw,500px);height:118px;transform:translateX(-50%);pointer-events:none}
+.name{position:absolute;top:calc(env(safe-area-inset-top,0px) + 18px);left:0;right:0;text-align:center;padding-inline:16px;text-shadow:0 2px 18px #04110f,0 0 4px #04110f}
+.name h1{font-size:clamp(28px,8vw,42px);line-height:1.05;font-weight:700}.name p{color:var(--mint);font-weight:500;margin-top:4px}
+.acts{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);padding-left:var(--gut);padding-right:var(--gutr);display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px;margin:auto}
+.btn{min-height:52px;border-radius:26px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;text-decoration:none;padding:0 10px;background:var(--mint);color:#032019}
+.btn svg{width:24px;height:24px;flex:none}
+#cue{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 122px);transform:translateX(-50%);white-space:nowrap;font-size:15px;font-weight:600;padding:7px 14px;border-radius:20px;background:var(--hot);color:#2a0d00;z-index:2;animation:cue 1.6s ease-in-out infinite;pointer-events:none}@keyframes cue{50%{transform:translateX(-50%) scale(1.06)}}
+.more{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 74px);display:flex;justify-content:center;gap:10px}
+.more>*{min-height:44px;display:flex;align-items:center;gap:6px;padding:0 14px;font-size:16px;font-weight:500;text-decoration:none;text-shadow:0 0 8px var(--deep)}.more svg{width:22px;height:22px;color:var(--mint)}#play[aria-pressed=true]{color:var(--hot)}#play[aria-pressed=true] svg{color:var(--hot)}
+.band{padding-block:clamp(40px,7vw,72px);padding-left:var(--gut);padding-right:var(--gutr)}.in{max-width:980px;margin:auto}
+h2{font-size:clamp(30px,7vw,42px);line-height:1.08;font-weight:700}
+.works{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:22px 28px}
+.works li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;align-items:center;scroll-margin:24px;border-radius:18px}
+.works li:target,.works li.on{box-shadow:0 0 0 3px var(--mint);background:#0b2f28}
+.works .pic{width:92px;aspect-ratio:1;border-radius:18px;overflow:hidden;background:linear-gradient(155deg,#17705f,#07251f);display:grid;place-items:center}.works img{width:100%;height:100%;object-fit:cover}.works .pic svg{width:56%}
+h3{font-size:19px;line-height:1.25;font-weight:600}.works p{color:var(--soft);font-size:16px}.works a{display:inline-flex;min-height:44px;align-items:center;color:var(--mint);font-weight:600;text-underline-offset:4px}
+.own{background:var(--mint);color:#032019}.own p{max-width:34em;margin-top:12px}.own :focus-visible{outline-color:#032019}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:26px;margin:26px 0}.two b{display:block;font-size:54px;line-height:1;font-weight:700}.two h3{margin-top:8px;font-size:20px}.two p{margin-top:4px}
+.own .btn{padding:0 20px;background:#032019;color:var(--mint);display:inline-flex}
+footer{padding:22px var(--gutr) calc(env(safe-area-inset-bottom,0px) + 26px) var(--gut);color:var(--soft);font-size:15px;text-align:center}
+@media(max-height:640px){.tile{width:clamp(66px,17vw,96px)}.tile:nth-child(-n+2){top:19%}.tile:nth-child(n+3){top:46%}.tile span{font-size:13px;margin-top:6px}#holo{bottom:150px;height:57svh}#ring{bottom:112px;height:96px;width:min(88vw,420px)}.beam{bottom:160px}}
+@media(prefers-reduced-motion:reduce){.tile,.tile .bx,#cue{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="stage" aria-label="Hologram card">
+  <div class="halo"></div>
+  <div class="beam"></div>
+  <canvas id="ring" aria-hidden="true"></canvas>
+  <canvas id="holo" role="img" aria-label="Glowing green hologram of Peter Mercado, standing"></canvas>
+  <div class="side" id="side"></div>
+  <div class="name"><h1>Peter Mercado</h1><p>MacIsPet · music, apps and AI</p></div>
+  <div id="cue" hidden>Tap anywhere for music</div>
+  <div class="more"><button id="play" aria-pressed="false" aria-label="Play my song, Did You Miss Me"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6L19 12z"/></svg><span>Play my song</span></button><a href="#built">What I built</a></div>
+  <div class="acts">
+    <a class="btn" id="ig" href="https://www.instagram.com/p_e_t_e_r_1/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".7" fill="currentColor"/></svg>Instagram</a>
+    <button class="btn" id="save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10" cy="8" r="4"/><path d="M3 20c.6-4 3.300-6 7-6s6.400 2 7 6M19 7v6M16 10h6"/></svg>Save contact</button>
+  </div>
+</section>
+<section class="band" id="built"><div class="in"><h2>Things I built</h2><ul class="works" id="works"></ul></div></section>
+<section class="band own" id="own"><div class="in"><h2>Get your own card</h2><p>Your photo becomes a hologram on a page of your own. People tap a small card or sticker with their phone and there you are.</p>
+  <div class="two"><div><b>$10</b><h3>Hologram card</h3><p>You, moving and glowing, with your links and a Save contact button.</p></div><div><b>$25</b><h3>Talking card</h3><p>Everything in the first one, and your hologram says hello in your own voice.</p></div></div>
+  <a class="btn" href="https://www.instagram.com/p_e_t_e_r_1/" target="_blank" rel="noopener">Message me on Instagram</a></div></section>
+</main>
+<footer>Song: “Did You Miss Me” by MacIsPet</footer>
+<audio id="song" src="assets/song.mp3" preload="auto"></audio>
+<script>
+{
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const wave='<svg viewBox="0 0 48 48" stroke="#7dffd0" stroke-width="4" stroke-linecap="round"><path d="M6 20v8M15 12v24M24 5v38M33 14v20M42 20v8"/></svg>';
+const W=[['hooded','The Hooded Feed™','Daily AI and tech news from a figure with no face.','https://www.instagram.com/thehoodedfeed/','See it on Instagram','hooded.jpg'],
+['puzzle','The Puzzle Cartoon','A kids show with Lily and her flying friend Sky.','https://www.youtube.com/@thepuzzlecartoon','Watch on YouTube','puzzle.jpg'],
+['routine','The Routine Reality','A podcast on tech, life and everything in between.','https://theroutinereality.com/','Open the site','routine.jpg'],
+['music','MacIsPet','My music, in English and Spanish.','https://music.apple.com/us/artist/macispet/1786318704','Listen on Apple Music',0,wave]];
+const pic=w=>w[5]?`<img src="assets/${w[5]}" alt="">`:w[6];
+$('works').innerHTML=W.map(w=>`<li id="${w[0]}"><div class="pic">${pic(w)}</div><div><h3>${w[1]}</h3><p>${w[2]}</p>${w[3]?`<a href="${w[3]}" target="_blank" rel="noopener">${w[4]}</a>`:''}</div></li>`).join('');
+$('side').innerHTML=W.map(w=>`<a class="tile" href="${w[3]}" target="_blank" rel="noopener"><div class="bx">${pic(w)}</div><span>${w[1]}</span></a>`).join('');
+
+// contact card
+$('save').onclick=()=>{const v=['BEGIN:VCARD','VERSION:3.0','N:Mercado;Peter;;;','FN:Peter Mercado','ORG:MacIsPet','TEL;TYPE=CELL:+13479157967','EMAIL;TYPE=INTERNET:pm@macispet.com','URL;type=Instagram:https://www.instagram.com/p_e_t_e_r_1/','END:VCARD'].join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard'}));a.download='Peter Mercado.vcf';document.body.append(a);a.click();a.remove()};
+
+// song, with its loudness moving the ring
+const song=$('song'),pb=$('play');let lev=[];fetch('assets/levels.json').then(r=>r.json()).then(x=>lev=x).catch(()=>{});
+const setP=on=>{pb.setAttribute('aria-pressed',on);pb.setAttribute('aria-label',on?'Pause my song':'Play my song, Did You Miss Me');pb.querySelector('span').textContent=on?'Pause':'Play my song';pb.querySelector('path').setAttribute('d',on?'M7 5h3.600v14H7zM13.400 5H17v14h-3.600z':'M8 5.200v13.600L19 12z')};
+pb.onclick=()=>song.paused?song.play().catch(()=>setP(false)):song.pause();song.onplay=()=>setP(true);song.onpause=song.onended=()=>setP(false);
+let beat=0;
+// start the music right away; phones only allow sound after a touch, so otherwise the first touch anywhere starts it
+const cue=$('cue'),first=e=>{if(e.target.closest&&e.target.closest('a,button'))return;song.play().then(armed).catch(()=>{})},armed=()=>{cue.hidden=true;for(const n of ['pointerup','touchend','click','keydown'])removeEventListener(n,first,true)};
+song.addEventListener('play',armed);song.play().catch(()=>{cue.hidden=false;for(const n of ['pointerup','touchend','click','keydown'])addEventListener(n,first,true)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)song.pause()});
+
+// hologram
+const cv=$('holo'),gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true});let t0=performance.now(),src=null,vid=null,U={},tex;
+var draw;
+if(gl){
+ const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o},p=gl.createProgram();
+ gl.attachShader(p,sh(gl.VERTEX_SHADER,'attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0.,1.);}'));
+ gl.attachShader(p,sh(gl.FRAGMENT_SHADER,`precision highp float;varying vec2 v;uniform sampler2D s;uniform float t,g,b;uniform vec2 px;
+ float h(vec2 p){return fract(sin(dot(p,vec2(12.99,78.23)))*43758.5);}
+ float M(vec2 u){return texture2D(s,vec2(u.x,.5+.5*clamp(u.y,.002,.998))).r;}
+ float L(vec2 u){return dot(texture2D(s,vec2(u.x,.5*clamp(u.y,.002,.996))).rgb,vec3(.3,.59,.11));}
+ void main(){vec2 u=vec2(v.x,1.-v.y);
+  float line=1.-g*1.15,edgeY=u.y-line;            // built from the feet up
+  float tear=step(.985,h(vec2(floor(u.y*46.),floor(t*7.))))*step(.86,h(vec2(floor(t*3.),2.)));
+  float near=smoothstep(.16,0.,abs(edgeY))*(1.-step(1.,g));
+  u.x+=tear*.018+near*(h(vec2(floor(u.y*170.),floor(t*24.)))-.5)*.16;
+  float m=M(u),l=L(u);vec2 d=px*2.;
+  float rim=clamp(m*4.-M(u+vec2(d.x,0.))-M(u-vec2(d.x,0.))-M(u+vec2(0.,d.y))-M(u-vec2(0.,d.y)),0.,1.);
+  float det=abs(L(u+vec2(px.x,0.))-L(u-vec2(px.x,0.)))+abs(L(u+vec2(0.,px.y))-L(u-vec2(0.,px.y)));
+  float k=pow(l,.72);
+  vec3 c=mix(vec3(.015,.17,.15),vec3(.32,.95,.75),smoothstep(.04,.62,k));c=mix(c,vec3(.93,1.,.97),smoothstep(.6,.98,k));
+  c+=vec3(.35,1.,.78)*det*.9+vec3(.5,1.,.84)*rim*.8;
+  float scan=.84+.16*sin(gl_FragCoord.y*1.55-t*5.);float sweep=smoothstep(.05,0.,abs(fract(u.y+t*.11)-.5));
+  c=c*scan+sweep*vec3(.05,.17,.13)+b*vec3(.05,.14,.11);
+  float a=m*(.8+.16*k)*(.97+.03*sin(t*31.));
+  float dust=step(.72,h(floor(gl_FragCoord.xy/3.)+floor(t*20.)));
+  float on=step(0.,edgeY);on=max(on,near*dust);a*=mix(1.,on,1.-step(1.,g));c+=near*vec3(.5,.9,.75);
+  a*=smoothstep(1.,.955,u.y)*.35+.65;
+  gl_FragColor=vec4(c*a,a);}`));
+ gl.linkProgram(p);gl.useProgram(p);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const a=gl.getAttribLocation(p,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+ for(const n of ['t','g','b','px'])U[n]=gl.getUniformLocation(p,n);
+ tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);for(const [k,x] of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,x);
+ const up=s=>gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,s);
+ const im=new Image();im.onload=()=>{if(!vid)up(im);src=im;t0=performance.now()};im.src='assets/holo.jpg';
+ const v=document.createElement('video');Object.assign(v,{muted:true,loop:true,playsInline:true,preload:'auto'});v.setAttribute('playsinline','');v.src='assets/holo.mp4';
+ v.addEventListener('timeupdate',()=>{if(v.currentTime>0)vid=v},{once:true});const go=()=>v.play().catch(()=>{});go();addEventListener('pointerdown',go,{once:true});document.addEventListener('visibilitychange',()=>document.hidden?v.pause():go());
+ draw=t=>{if(!src&&!vid)return;if(vid&&vid.readyState>1)up(vid);const r=Math.min(devicePixelRatio||1,2),w=cv.clientWidth*r|0,h=cv.clientHeight*r|0;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h)}
+  gl.uniform1f(U.t,still?1:t);gl.uniform1f(U.g,still?1:Math.min(1,(performance.now()-t0-350)/2300));gl.uniform1f(U.b,beat);gl.uniform2f(U.px,1/704,1/1280);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,3)};
+}
+// light disc
+const rc=$('ring'),x=rc.getContext('2d');
+const ring=t=>{const r=Math.min(devicePixelRatio||1,2),w=rc.clientWidth,h=rc.clientHeight;if(rc.width!==(w*r|0)){rc.width=w*r;rc.height=h*r}x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,w,h);const cx=w/2,cy=h*.5,R=w*.4,q=.23;
+ const f=x.createRadialGradient(cx,cy,4,cx,cy,R);f.addColorStop(0,'#c9ffeccc');f.addColorStop(.35,'#7dffd055');f.addColorStop(1,'#7dffd000');x.save();x.translate(cx,cy);x.scale(1,q);x.translate(-cx,-cy);x.fillStyle=f;x.beginPath();x.arc(cx,cy,R,0,7);x.fill();x.restore();
+ x.strokeStyle='#7dffd0';for(let k=0;k<4;k++){x.globalAlpha=[.9,.55,.4,.7][k];x.lineWidth=k?1.200:2.400;x.beginPath();x.ellipse(cx,cy,R*(.4+k*.2),R*(.4+k*.2)*q,0,0,7);x.stroke()}
+ x.globalAlpha=.95;x.lineWidth=2.600;x.lineCap='round';const on=!song.paused,n=72,b=song.currentTime*20|0;for(let k=0;k<n;k++){const an=k/n*Math.PI*2+t*.12,s=Math.sin(an),y=cy+s*R*1.060*q,X=cx+Math.cos(an)*R*1.060,e=on?(lev[b-(Math.min(k,n-k)>>1)]||0):.05+.03*Math.sin(t*2+k*.5);x.globalAlpha=.45+.5*(s+1)/2;x.beginPath();x.moveTo(X,y);x.lineTo(X,y-2-e*22);x.stroke()}x.globalAlpha=1};
+let seen=true;new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(document.querySelector('.stage'));
+const loop=n=>{const t=n/1000;beat+=((song.paused?0:lev[song.currentTime*20|0]||0)-beat)*.35;if(seen){draw&&draw(t);ring(t)}requestAnimationFrame(loop)};requestAnimationFrame(loop);
+}
+</script>
+
+</body>
+</html>
